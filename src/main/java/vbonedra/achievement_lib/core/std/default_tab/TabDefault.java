@@ -9,6 +9,7 @@ import vbonedra.achievement_lib.core.tab.TabAbstract;
 import vbonedra.achievement_lib.core.std.layout.legacy.RenderLayoutLegacy;
 
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
@@ -17,20 +18,26 @@ import java.util.Set;
  */
 public class TabDefault extends TabAbstract {
 
-    public static final String NAME = "default";
-
     public static Set<Achievement> achievementsExcluded = new HashSet<>();
 
     public TabDefault() {
-        super(NAME, "gui.tab.default.title", Block.grass.getIcon(2, 0), new RenderBackgroundDefault(), new RenderLayoutLegacy());
+        super("default", "gui.tab.default.title", Block.grass.getIcon(2, 0), new RenderBackgroundDefault(), new RenderLayoutLegacy());
+        reAddAllAchievements();
+        removeAllAchievementAsAchievement(achievementsExcluded);
+    }
 
+    @Override
+    public void updateLayout() {
+        removeAllAchievementAsAchievement(achievementsExcluded);
+        super.updateLayout();
+    }
+
+    private void reAddAllAchievements() {
+        clearAchievements();
         for (Object entry : AchievementList.achievementList) {
             Achievement achievement = (Achievement) entry;
-            if (!achievementsExcluded.contains(achievement)) {
-                addAchievement(new AchievementExtended(achievement, achievement.displayColumn, achievement.displayRow));
-            }
+            addAchievement(new AchievementExtended(achievement, achievement.displayColumn, achievement.displayRow));
         }
-
     }
 
     public static void excludeAchievement(Achievement achievement) {

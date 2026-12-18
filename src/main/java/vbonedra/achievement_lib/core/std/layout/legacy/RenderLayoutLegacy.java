@@ -1,6 +1,8 @@
 package vbonedra.achievement_lib.core.std.layout.legacy;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import vbonedra.achievement_lib.core.AchievementExtended;
 import vbonedra.achievement_lib.core.render.render_abstract.RenderLayoutAbstract;
@@ -15,7 +17,7 @@ public class RenderLayoutLegacy extends RenderLayoutAbstract {
     }
 
     @Override
-    public void setAchievementsPositions(List<AchievementExtended> achievements) {
+    public void setAchievementsPositions(Set<AchievementExtended> achievements) {
         for (AchievementExtended extended : achievements) {
             extended.x = (int) (extended.col * GRID_SPACING);
             extended.y = (int) (extended.row * GRID_SPACING);

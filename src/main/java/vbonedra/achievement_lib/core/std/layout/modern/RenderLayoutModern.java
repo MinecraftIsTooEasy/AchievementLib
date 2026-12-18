@@ -1,9 +1,6 @@
 package vbonedra.achievement_lib.core.std.layout.modern;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import vbonedra.achievement_lib.core.AchievementExtended;
 import vbonedra.achievement_lib.core.render.render_abstract.RenderLayoutAbstract;
@@ -28,15 +25,15 @@ public class RenderLayoutModern extends RenderLayoutAbstract {
     }
 
     @Override
-    public void setAchievementsPositions(List<AchievementExtended> achievements) {
+    public void setAchievementsPositions(Set<AchievementExtended>achievements) {
         // achievements without a parent in this tab are roots, the others hang below their parent
-        Map<AchievementExtended, List<AchievementExtended>> childrenOf = new HashMap<>();
-        List<AchievementExtended> roots = new ArrayList<>();
+        Map<AchievementExtended, LinkedHashSet<AchievementExtended>> childrenOf = new HashMap<>();
+        ArrayList<AchievementExtended> roots = new ArrayList<>();
         for (AchievementExtended extended : achievements) {
             if (extended.parent == null) {
                 roots.add(extended);
             } else {
-                childrenOf.computeIfAbsent(extended.parent, key -> new ArrayList<>()).add(extended);
+                childrenOf.computeIfAbsent(extended.parent, key -> new LinkedHashSet<>()).add(extended);
             }
         }
 
@@ -53,7 +50,7 @@ public class RenderLayoutModern extends RenderLayoutAbstract {
     }
 
     // col is the tree level, row the place inside the level, the direction decides which one is x and which is y
-    public void toPixels(List<AchievementExtended> achievements) {
+    public void toPixels(Set<AchievementExtended>achievements) {
         int minX = Integer.MAX_VALUE;
         int minY = Integer.MAX_VALUE;
 

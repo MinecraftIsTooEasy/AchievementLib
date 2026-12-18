@@ -1,9 +1,6 @@
 package vbonedra.achievement_lib.core.std.layout.modern;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import vbonedra.achievement_lib.core.AchievementExtended;
 
@@ -21,11 +18,11 @@ public final class TreeNode {
     private float[] contourTop;     // per depth below this node: topmost row, relative to this node
     private float[] contourBottom;  // per depth below this node: lowest row, relative to this node
 
-    public TreeNode(AchievementExtended achievement, int column, Map<AchievementExtended, List<AchievementExtended>> childrenOf) {
+    public TreeNode(AchievementExtended achievement, int column, Map<AchievementExtended, LinkedHashSet<AchievementExtended>> childrenOf) {
         this.achievement = achievement;
         this.column = column;
 
-        List<AchievementExtended> childAchievements = childrenOf.get(achievement);
+        Set<AchievementExtended>childAchievements = childrenOf.get(achievement);
         if (childAchievements != null) {
             for (AchievementExtended child : childAchievements) {
                 children.add(new TreeNode(child, column + 1, childrenOf));

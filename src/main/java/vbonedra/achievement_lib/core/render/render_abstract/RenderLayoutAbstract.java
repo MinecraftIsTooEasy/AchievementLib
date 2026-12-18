@@ -1,8 +1,6 @@
 package vbonedra.achievement_lib.core.render.render_abstract;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import net.minecraft.Achievement;
 import net.minecraft.Minecraft;
@@ -27,15 +25,15 @@ public abstract class RenderLayoutAbstract {
     public RenderConnectionAbstract renderConnection;
 
     // placing
-    public void layout(List<AchievementExtended> achievements) {
+    public void layout(Set<AchievementExtended>achievements) {
         linkParents(achievements);
         setAchievementsPositions(achievements);
     }
 
     // sets x and y of every achievement
-    public abstract void setAchievementsPositions(List<AchievementExtended> achievements);
+    public abstract void setAchievementsPositions(Set<AchievementExtended>achievements);
 
-    public void linkParents(List<AchievementExtended> achievements) {
+    public void linkParents(Set<AchievementExtended> achievements) {
         Map<Achievement, AchievementExtended> extendedOf = new HashMap<Achievement, AchievementExtended>();
         for (AchievementExtended extended : achievements) {
             extendedOf.put(extended.achievement, extended);
@@ -49,7 +47,7 @@ public abstract class RenderLayoutAbstract {
     }
 
     // drawing, returns the achievement under the mouse or null
-    public AchievementExtended draw(Minecraft mc, GuiPainter guiPainter, RenderPane renderPane, AchievementStates achievementStates, List<AchievementExtended> achievements,
+    public AchievementExtended draw(Minecraft mc, GuiPainter guiPainter, RenderPane renderPane, AchievementStates achievementStates, Set<AchievementExtended>achievements,
                                     int scrollX, int scrollY, int originX, int originY, int mouseX, int mouseY) {
         // lines are drawn without textures, drawing the icons turns them back on
         GL11.glEnable(GL11.GL_DEPTH_TEST);
@@ -61,7 +59,7 @@ public abstract class RenderLayoutAbstract {
         return drawIcons(mc, guiPainter, renderPane, achievementStates, achievements, scrollX, scrollY, originX, originY, mouseX, mouseY);
     }
 
-    public void drawConnections(GuiPainter guiPainter, AchievementStates achievementStates, List<AchievementExtended> achievements, int offsetX, int offsetY) {
+    public void drawConnections(GuiPainter guiPainter, AchievementStates achievementStates, Set<AchievementExtended>achievements, int offsetX, int offsetY) {
         // pass 0: outlines
         // pass 1: locked and unlockable lines
         // pass 2: unlocked lines on top
@@ -77,7 +75,7 @@ public abstract class RenderLayoutAbstract {
 
     public AchievementExtended drawIcons(
             Minecraft mc, GuiPainter guiPainter, RenderPane renderPane,
-            AchievementStates achievementStates, List<AchievementExtended> achievements,
+            AchievementStates achievementStates, Set<AchievementExtended>achievements,
             int scrollX, int scrollY,
             int originX, int originY,
             int mouseX, int mouseY

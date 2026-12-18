@@ -1,9 +1,6 @@
 package vbonedra.achievement_lib.core.tab;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static vbonedra.achievement_lib.AchievementLibMod.ACHIEVEMENT_LIB_MOD_LOGGER;
 
@@ -11,34 +8,41 @@ import static vbonedra.achievement_lib.AchievementLibMod.ACHIEVEMENT_LIB_MOD_LOG
 public final class TabRegistry {
 
     public static final Map<String, TabAbstract> TABS = new LinkedHashMap<>();
-    public static final Map<String, TabAbstract> TABS_REGISTERED = new LinkedHashMap<>();
-    private static final List<Class<? extends TabAbstract>> TABS_TO_REGISTER = new ArrayList<>();
+    public static final LinkedHashSet<Class<? extends TabAbstract>> TABS_INITIALIZED = new LinkedHashSet<>();
+    private static final LinkedHashSet<Class<? extends TabAbstract>> TABS_TO_INITIALIZE = new LinkedHashSet<>();
     public static String currentName;
 
     /**
-     * Adds {@code tabClass} to {@code TABS_RO_REGISTER}, which would initialize all tabs later on.
+     * Adds {@code tabClass} to {@code TABS_TO_INITIALIZE}, which would initialize all tabs later on.
      * {@code tabClass} should NOT have any arguments in constructor, if you want to add {@code TabWithArgs.class},
      * make another {@code TabWithArgsA.class} with empty constructor and make it initialize {@code TabWithArgs.class}
      * with required arguments. Otherwise, tab would be skipped during initialization.
      */
     public static void register(Class<? extends TabAbstract> tabClass) {
-        TABS_TO_REGISTER.add(tabClass);
+        TABS_TO_INITIALIZE.add(tabClass);
     }
 
     /**
-     * Initializes all {@code tabClass} from {@code TABS_TO_REGISTER}.
+     * Initializes all {@code tabClass} from {@code TABS_TO_INITIALIZE}.
      * If {@code clear_initialized_tabs} is true, it would reinitialize all tabs.
      */
     public static void initializeAllTabs(boolean clear_initialized_tabs) {
-        if (clear_initialized_tabs) TABS.clear();
-        for (Class<? extends TabAbstract> clazz : TABS_TO_REGISTER) {
+        if (clear_initialized_tabs) {
+            TABS.clear();
+            TABS_INITIALIZED.clear();
+            currentName = null;
+        }
+        for (Class<? extends TabAbstract> tabAbstract : TABS_TO_INITIALIZE) {
             try {
-                TabAbstract tab = clazz.getDeclaredConstructor().newInstance();
+                if (TABS_INITIALIZED.contains(tabAbstract)) continue;
 
-                TABS_REGISTERED.put(tab.getName(), tab);
-                if (tab.isVisible()) TABS.put(tab.getName(), tab);
-                if (currentName == null) currentName = tab.getName();
+                TabAbstract tab = tabAbstract.getDeclaredConstructor().newInstance();
 
+                if (tab.isVisible()) { // TODO:playtest tab becoming visible all of a sudden is impossible?
+                    TABS.put(tab.getName(), tab);
+                    if (currentName == null) currentName = tab.getName();
+                }
+                TABS_INITIALIZED.add(tabAbstract);
             } catch (Exception e) {
                 ACHIEVEMENT_LIB_MOD_LOGGER.error(e);
             }

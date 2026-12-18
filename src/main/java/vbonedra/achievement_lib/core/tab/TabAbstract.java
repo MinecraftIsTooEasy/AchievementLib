@@ -1,5 +1,6 @@
 package vbonedra.achievement_lib.core.tab;
 
+import net.minecraft.Achievement;
 import net.minecraft.Icon;
 import net.minecraft.Minecraft;
 import vbonedra.achievement_lib.core.AchievementExtended;
@@ -9,8 +10,7 @@ import vbonedra.achievement_lib.core.render.RenderPane;
 import vbonedra.achievement_lib.util.AchievementStates;
 import vbonedra.achievement_lib.util.GuiPainter;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * Tab: achievements, background, layout, scroll position, view mode, etc.
@@ -22,7 +22,7 @@ public abstract class TabAbstract {
     private final Icon icon;
     private final RenderBackgroundAbstract renderBackground;
     private final RenderLayoutAbstract renderLayout;
-    private final List<AchievementExtended> achievements = new ArrayList<>();
+    private final Set<AchievementExtended>achievements = new HashSet<>();
     private final TabScroll scroll = new TabScroll();
 
     // bounds of the placed achievements in map pixels
@@ -63,6 +63,25 @@ public abstract class TabAbstract {
             this.achievements.add(achievementExtended);
             this.layoutDirty = true;
         }
+    }
+
+    public void removeAchievementAsAchievementExtended(AchievementExtended achievementExtended) {
+        removeAllAchievementAsAchievementExtended(Set.of(achievementExtended));
+    }
+    public void removeAllAchievementAsAchievementExtended(Set<AchievementExtended> achievementExtended) {
+        this.achievements.removeAll(achievementExtended);
+    }
+    /**
+     * When dealing with bulk removal use {@code removeAllAchievementsAsAchievements(Set<Achievement>)}
+     */
+    public void removeAchievementAsAchievement(Achievement achievement) {
+        removeAllAchievementAsAchievement(Set.of(achievement));
+    }
+    public void removeAllAchievementAsAchievement(Set<Achievement> achievementsToRemove) {
+        this.achievements.removeIf(achievementExtended -> achievementsToRemove.contains(achievementExtended.achievement));
+    }
+    public void clearAchievements() {
+        this.achievements.clear();
     }
 
     // call after changing col or row of an achievement
@@ -137,7 +156,7 @@ public abstract class TabAbstract {
     public RenderLayoutAbstract getRenderLayout() {
         return this.renderLayout;
     }
-    public List<AchievementExtended> getAchievements() {
+    public Set<AchievementExtended>getAchievements() {
         return this.achievements;
     }
     public TabScroll getScroll() {

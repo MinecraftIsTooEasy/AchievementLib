@@ -1,4 +1,4 @@
-package vbonedra.achievement_lib.mixin;
+package vbonedra.achievement_lib.mixin.client;
 
 import net.minecraft.Minecraft;
 import net.minecraft.GuiAchievements;

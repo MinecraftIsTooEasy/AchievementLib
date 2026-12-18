@@ -1,4 +1,4 @@
-package vbonedra.achievement_lib.mixin;
+package vbonedra.achievement_lib.mixin.client;
 
 import net.minecraft.GuiAchievements;
 import net.minecraft.GuiScreen;
@@ -16,12 +16,12 @@ import static vbonedra.achievement_lib.manylib.AchievementLibConfigs.EnableVanil
 
 /** Replaces the vanilla achievements screen with GuiAchievementLib, wherever the game opens it. */
 @Mixin(Minecraft.class)
-public class MixinMinecraft {
+public class MinecraftMixin {
 
     @Shadow public StatFileWriter statFileWriter;
 
     @ModifyVariable(method = "displayGuiScreen", at = @At("HEAD"), argsOnly = true)
-    private GuiScreen achievement_lib$replaceAchievementsGui(GuiScreen screen) {
+    private GuiScreen displayGuiScreen_replaceAchievementsGui(GuiScreen screen) {
         if (EnableVanillaGuiReplacement.getBooleanValue()) {
             if (screen instanceof GuiAchievements) {
                 return new GuiAchievementLib(this.statFileWriter);

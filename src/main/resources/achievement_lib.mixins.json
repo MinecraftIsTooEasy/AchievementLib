@@ -3,14 +3,14 @@
   "package": "vbonedra.achievement_lib.mixin",
   "compatibilityLevel": "JAVA_17",
   "target": "DEFAULT",
-  "mixins": [
-    "MixinMinecraft",
-    "RenderItemMixin"
+  "client": [
+    "client.MinecraftMixin",
+    "client.RenderItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  }
 }
